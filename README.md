@@ -1,112 +1,91 @@
-# 🐍 Projetos Python
+# AutoScan 🚗
 
-Coleção de projetos em Python, cada um com um tema diferente: criptografia, jogos e aplicativos com interface gráfica. Cada projeto fica na sua própria pasta, com o código e um README próprio explicando como usar.
+**Pesquise qualquer carro e descubra seus pontos positivos e negativos em segundos.**
 
-> Repositório de estudo e prática. Os projetos evoluem com o tempo, e alguns são experimentos rápidos.
-
----
-
-## 📚 Projetos
-
-| Projeto | Descrição | Tecnologias | Status |
-|---------|-----------|-------------|--------|
-| [🔐 Cifra de César](./cifra-de-cesar) | Criptografa qualquer mensagem usando a cifra de César | Python | ✅ Funcional |
-| [🎲 Jogo de Martingale](./jogo-martingale) | Jogo em Python baseado na estratégia de apostas Martingale | Python | ✅ Funcional |
-| [🧮 Calculadora](./calculadora-tkinter) | Calculadora completa e funcional, com interface gráfica | Python, tkinter | ✅ Funcional |
-
-*(Novos projetos entram nesta tabela conforme forem sendo adicionados.)*
-
-**Legenda de status:** ✅ Funcional · 🚧 Em desenvolvimento · 🧪 Experimento · 💤 Pausado
+AutoScan é um programa em Python que recebe o nome de um carro, encontra o modelo correspondente em um banco de dados próprio e mostra uma análise com os pontos fortes e fracos dele. A busca tolera erros de digitação, letras maiúsculas e minúsculas e acentos, então "civic", "CIVIC" e "civíc" levam ao mesmo resultado.
 
 ---
 
-## 🔎 Sobre os projetos
+## Sobre o projeto
 
-### 🔐 Cifra de César
-Programa que criptografa qualquer mensagem com a cifra de César, uma das cifras mais antigas que existem: cada letra do texto é trocada por outra, deslocada um número fixo de posições no alfabeto. Por exemplo, com deslocamento 3, `A` vira `D`, `B` vira `E`, e assim por diante.
+Escolher um carro dá trabalho: é preciso ler vários sites, comparar opiniões e separar o que é vantagem do que é problema. O AutoScan resume isso. Você digita o nome do carro e ele responde com um relatório direto, dividido em **pontos positivos** e **pontos negativos**.
 
-> ⚠️ A cifra de César é um método clássico, ótimo para aprender os conceitos de criptografia, mas **não é segura** para proteger informações reais.
+O projeto foi feito do zero, sem frameworks e sem dependências externas. Todo o processamento de dados roda sobre um banco de dados escrito como uma grande lista em Python.
 
-### 🎲 Jogo de Martingale
-Jogo feito em Python baseado no Martingale, uma estratégia de apostas em que o jogador dobra o valor da aposta depois de cada perda, na esperança de recuperar o prejuízo com uma vitória. O projeto serve para entender como essa estratégia se comporta na prática.
+## Como funciona
 
-> ⚠️ É um jogo de estudo, e a estratégia Martingale não garante lucro: uma sequência longa de derrotas pode consumir a banca rapidamente.
+1. **Normalização:** o texto digitado é limpo com `unicodedata` (remove acentos) e `re` (remove símbolos e espaços extras) e convertido para minúsculas.
+2. **Busca aproximada:** o `difflib` compara o texto normalizado com os nomes do banco de dados e encontra o modelo mais parecido, mesmo com erros de digitação.
+3. **Resposta:** o programa pega as informações do carro encontrado e mostra os pontos positivos e negativos.
 
-### 🧮 Calculadora
-Calculadora completa e funcional, com interface gráfica feita em **tkinter**, a biblioteca de janelas que já vem com o Python.
+## Tecnologias
 
----
+Tudo é da biblioteca padrão do Python, então não é preciso instalar nada além do próprio Python.
 
-## ▶️ Como rodar um projeto
+| Biblioteca | Para que serve |
+|---|---|
+| `difflib` | Encontrar o carro mais parecido com o que foi digitado |
+| `re` | Limpar e padronizar o texto da busca |
+| `unicodedata` | Remover acentos e normalizar caracteres |
 
-**Requisitos gerais:** Python 3 instalado ([python.org](https://www.python.org/downloads/)). Os projetos são desenvolvidos com Python 3, e cada um informa no seu README se precisa de algo a mais.
+## Requisitos
 
-1. Clique em **Code → Download ZIP** nesta página e extraia o arquivo (ou clone o repositório com o Git).
-2. Abra um terminal **dentro da pasta do projeto** que você quer rodar. No Windows, uma forma fácil é abrir a pasta no Explorador de Arquivos, clicar na barra de endereço, digitar `powershell` e apertar Enter.
-3. Rode o programa:
+- Python 3.8 ou superior
+
+## Como usar
+
+1. Clone o repositório:
 
 ```bash
-python nome_do_arquivo.py
+git clone https://github.com/SEU-USUARIO/autoscan.git
+cd autoscan
 ```
 
-O nome do arquivo principal está no README de cada projeto.
-
-> A calculadora usa o tkinter. No Windows e no macOS ele já vem com o Python, mas no Linux às vezes vem separado. Se der erro de importação, instale com `sudo apt install python3-tk`.
-
-### Projetos com bibliotecas externas
-
-Quando um projeto tiver um arquivo `requirements.txt`, instale as dependências antes de rodar. O ideal é usar um ambiente virtual, para que um projeto não interfira nos outros:
+2. Execute o programa:
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-source .venv/bin/activate       # Linux / macOS
-
-pip install -r requirements.txt
+python autoscan.py
 ```
 
----
+3. Digite o nome do carro quando o programa pedir e leia o resultado.
 
-## 📁 Organização do repositório
+## Exemplo de uso
 
-Cada projeto segue o mesmo padrão, em uma pasta própria:
+> O exemplo abaixo é ilustrativo. Troque pelo carro e pela saída reais do seu programa.
 
 ```
-projetos-python/
-├── README.md                  # este arquivo
-├── cifra-de-cesar/
-├── jogo-martingale/
-├── calculadora-tkinter/
-└── nome-do-projeto/
-    ├── README.md              # o que faz, como rodar, exemplos
-    ├── main.py                # arquivo principal
-    └── requirements.txt       # só se usar bibliotecas externas
+Digite o nome do carro: civic
+
+Carro encontrado: Honda Civic
+
+✅ Pontos positivos
+  - ...
+  - ...
+
+❌ Pontos negativos
+  - ...
+  - ...
 ```
 
----
+## Banco de dados
 
-## ➕ Adicionando um novo projeto
+Os carros ficam em uma lista Python dentro do próprio código, onde cada item representa um modelo com seus pontos positivos e negativos. Para adicionar um carro novo, basta incluir mais um item na lista seguindo o mesmo formato dos outros.
 
-1. Crie uma pasta com o nome do projeto, em minúsculas e com hífens (`gerador-de-senhas`).
-2. Coloque dentro o código e um `README.md` com: o que o projeto faz, como rodar e um exemplo de uso.
-3. Se usar bibliotecas externas, inclua um `requirements.txt` (gere com `pip freeze > requirements.txt` dentro do ambiente virtual do projeto).
-4. Acrescente uma linha na tabela de projetos deste README.
+## Limitações
 
----
+- O programa só conhece os carros que estão no banco de dados.
+- As informações são resumos gerais e não substituem teste drive, revisão mecânica ou pesquisa de preço e manutenção.
+- Como a lista vive dentro do código, atualizar os dados exige editar o arquivo.
 
-## 📦 Executáveis (.exe)
+## Ideias para o futuro
 
-Os projetos podem ser convertidos em executável para Windows com o [PyInstaller](https://pyinstaller.org) (ou com a interface gráfica [Auto Py To Exe](https://pypi.org/project/auto-py-to-exe/)):
+- Mover o banco de dados para um arquivo JSON ou SQLite
+- Comparar dois carros lado a lado
+- Filtrar por faixa de preço, tipo de carro ou ano
+- Criar uma interface gráfica ou versão web
 
-```powershell
-python -m pip install --upgrade pyinstaller
-python -m PyInstaller --onefile --windowed arquivo.py
-```
+## Autor
 
-Use `--windowed` para programas com janela, como a calculadora, e tire essa opção para programas de terminal, como a cifra de César e o jogo de Martingale (se rodarem no terminal). Os executáveis **não ficam versionados nas pastas**, porque são arquivos grandes. Quando existirem, ficam disponíveis na aba **Releases**. Antivírus e SmartScreen costumam marcar executáveis do PyInstaller como suspeitos (falso positivo comum).
+Feito por **SEU NOME**, como projeto de estudo em Python.
 
----
-
-## 🤝 Sugestões
-
-Achou um erro ou tem uma ideia de melhoria? Abra uma **Issue** na aba do repositório.
+[GitHub](https://github.com/SEU-USUARIO)
